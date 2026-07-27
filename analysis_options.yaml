@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+formatter:
+  trailing_commas: preserve
+
+linter:
+  rules:
+    depend_on_referenced_packages: false
+    prefer_single_quotes: true
