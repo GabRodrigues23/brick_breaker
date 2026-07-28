@@ -3,7 +3,7 @@ import 'package:brick_breaker/src/components/components.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<BrickBreaker> {
   Ball({
