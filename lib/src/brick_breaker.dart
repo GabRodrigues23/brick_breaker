@@ -1,13 +1,15 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:brick_breaker/src/components/components.dart';
-import 'package:brick_breaker/src/config.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
+import 'package:flame/input.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
+import 'components/components.dart';
+import 'config.dart';
 
 enum PlayState { welcome, playing, gameOver, won }
 
@@ -27,6 +29,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   late PlayState _playState;
   PlayState get playState => _playState;
   set playState(PlayState playState) {
+    _playState = playState;
     switch (playState) {
       case PlayState.welcome:
       case PlayState.gameOver:
