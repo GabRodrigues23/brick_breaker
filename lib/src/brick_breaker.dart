@@ -13,7 +13,7 @@ import 'config.dart';
 
 enum PlayState { welcome, playing, gameOver, won }
 
-class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents, TapCallbacks {
+class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents, TapCallbacks, DragCallbacks {
   BrickBreaker()
     : super(
         camera: CameraComponent.withFixedResolution(
@@ -117,3 +117,12 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   @override
   Color backgroundColor() => const Color(0xfff2e8cf);
 }
+
+
+// TODO: drag/touch validation to Mobile Integration
+// TODO: life counter
+// TODO: adjust velocity from Bat Movement with Keys
+// TODO: powerups funcionality (large bat, multiple balls)
+// TODO: pause menu
+// TODO: sound implementation (music theme and effects[ball hitting bat, ball hitting corners, ball hitting bricks, victory and gameover]) 
+
