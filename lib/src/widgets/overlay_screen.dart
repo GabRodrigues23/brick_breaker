@@ -17,7 +17,11 @@ class OverlayScreen extends StatelessWidget {
           Text(
             title,
             style: Theme.of(context).textTheme.headlineLarge,
-          ).animate().slideY(duration: 750.ms, begin: -3, end: 0),
+          ).animate().slideY(
+            duration: 750.ms,
+            begin: -3,
+            end: 0,
+          ),
           const SizedBox(height: 16),
           Text(
                 subtitle,
