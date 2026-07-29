@@ -1,7 +1,7 @@
-import 'package:brick_breaker/src/brick_breaker.dart';
-import 'package:brick_breaker/src/config.dart';
-import 'package:brick_breaker/src/widgets/overlay_screen.dart';
-import 'package:brick_breaker/src/widgets/score_card.dart';
+import 'package:brick_breaker/features/game/brick_breaker.dart';
+import 'package:brick_breaker/core/constants/config.dart';
+import 'package:brick_breaker/features/game/view/widgets/overlay_screen.dart';
+import 'package:brick_breaker/features/game/view/widgets/score_card.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';

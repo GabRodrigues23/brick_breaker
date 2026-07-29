@@ -8,8 +8,8 @@ import 'package:flame/input.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'components/components.dart';
-import 'config.dart';
+import '../../core/constants/config.dart';
+import '../../core/export/components.dart';
 
 enum PlayState { welcome, playing, gameOver, won }
 
@@ -96,6 +96,15 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   }
 
   @override
+  void onTapDown(TapDownEvent event) {
+    super.onTapDown(event);
+
+    if (playState != PlayState.playing) {
+      startGame();
+    }
+  }
+
+  @override
   KeyEventResult onKeyEvent(
     KeyEvent event,
     Set<LogicalKeyboardKey> keysPressed,
@@ -118,11 +127,8 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   Color backgroundColor() => const Color(0xfff2e8cf);
 }
 
-
-// TODO: drag/touch validation to Mobile Integration
 // TODO: life counter
 // TODO: adjust velocity from Bat Movement with Keys
 // TODO: powerups funcionality (large bat, multiple balls)
 // TODO: pause menu
-// TODO: sound implementation (music theme and effects[ball hitting bat, ball hitting corners, ball hitting bricks, victory and gameover]) 
-
+// TODO: sound implementation (music theme and effects[ball hitting bat, ball hitting corners, ball hitting bricks, victory and gameover])
