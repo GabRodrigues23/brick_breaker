@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:brick_breaker/shared/enum/game_state.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
@@ -8,10 +9,8 @@ import 'package:flame/input.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/constants/config.dart';
-import '../../core/export/components.dart';
-
-enum PlayState { welcome, playing, gameOver, won }
+import '../constants/config.dart';
+import '../export/components.dart';
 
 class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents, TapCallbacks, DragCallbacks {
   BrickBreaker()
@@ -32,14 +31,16 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   set playState(PlayState playState) {
     _playState = playState;
     switch (playState) {
-      case PlayState.welcome:
-      case PlayState.gameOver:
+      case PlayState.start:
+      case PlayState.lost:
       case PlayState.won:
         overlays.add(playState.name);
       case PlayState.playing:
-        overlays.remove(PlayState.welcome.name);
-        overlays.remove(PlayState.gameOver.name);
+        overlays.remove(PlayState.start.name);
+        overlays.remove(PlayState.lost.name);
         overlays.remove(PlayState.won.name);
+      case PlayState.paused:
+        overlays.add(PlayState.paused.name);
     }
   }
 
@@ -49,7 +50,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
 
     camera.viewfinder.anchor = Anchor.topLeft;
     world.add(PlayArea());
-    playState = PlayState.welcome;
+    playState = PlayState.start;
   }
 
   void startGame() {

@@ -1,6 +1,7 @@
-import 'package:brick_breaker/features/game/brick_breaker.dart';
-import 'package:brick_breaker/core/export/components.dart';
 import 'package:brick_breaker/core/constants/config.dart';
+import 'package:brick_breaker/core/export/components.dart';
+import 'package:brick_breaker/core/game/brick_breaker.dart';
+import 'package:brick_breaker/shared/enum/game_state.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';

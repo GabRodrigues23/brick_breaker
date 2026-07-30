@@ -1,4 +1,4 @@
-export '../../features/game/model/entities/ball.dart';
-export '../../features/game/model/entities/bat.dart';
-export '../../features/game/model/entities/brick.dart';
-export '../../features/game/model/entities/play_area.dart';
+export '../../features/model/ball.dart';
+export '../../features/model/bat.dart';
+export '../../features/model/brick.dart';
+export '../../features/model/play_area.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:brick_breaker/features/game/brick_breaker.dart';
+import 'package:brick_breaker/core/game/brick_breaker.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 
