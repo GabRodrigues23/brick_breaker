@@ -22,6 +22,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
       );
 
   final ValueNotifier<int> score = ValueNotifier(0);
+  final ValueNotifier<int> lives = ValueNotifier(3);
   final rand = math.Random();
   double get width => size.x;
   double get height => size.y;
@@ -62,6 +63,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
 
     playState = PlayState.playing;
     score.value = 0;
+    lives.value = 3;
 
     world.add(
       Ball(

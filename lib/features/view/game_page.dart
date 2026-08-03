@@ -1,6 +1,8 @@
 import 'package:brick_breaker/core/constants/config.dart';
 import 'package:brick_breaker/core/game/brick_breaker.dart';
 import 'package:brick_breaker/features/view/overlays/overlay_screen.dart';
+import 'package:brick_breaker/features/view/overlays/pause_overlay.dart';
+import 'package:brick_breaker/features/view/widgets/life_counter.dart';
 import 'package:brick_breaker/features/view/widgets/score_card.dart';
 import 'package:brick_breaker/features/viewmodel/game_view_model.dart';
 import 'package:brick_breaker/shared/enum/game_state.dart';
@@ -49,6 +51,11 @@ class _GamePageState extends State<GamePage> {
               child: Column(
                 children: [
                   ScoreCard(score: game.score),
+                  LifeCounter(
+                    life: game.lives,
+                    maxLife: 3,
+                    heartSize: 32,
+                  ),
                   Expanded(
                     child: FittedBox(
                       child: SizedBox(
@@ -73,10 +80,10 @@ class _GamePageState extends State<GamePage> {
                               subtitle: 'Tap to Play Again',
                               viewModel: widget.viewModel,
                             ),
-                            // PlayState.paused.name: (context, game) => PauseOverlayScreen(
-                            //   title: 'P A U S E',
-                            //   viewModel: widget.viewModel,
-                            // ),
+                            PlayState.paused.name: (context, game) => PauseOverlayScreen(
+                              title: 'P A U S E',
+                              viewModel: widget.viewModel,
+                            ),
                           },
                         ),
                       ),

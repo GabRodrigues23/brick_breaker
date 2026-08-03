@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 class GameViewModel extends ChangeNotifier {
   PlayState _state = PlayState.start;
 
+  int lives = 3;
+
   PlayState get state => _state;
   bool get isStart => _state == PlayState.start;
   bool get isPlaying => _state == PlayState.playing;
   bool get isPaused => _state == PlayState.paused;
   bool get isWon => _state == PlayState.won;
-  bool get isLos => _state == PlayState.lost;
+  bool get isLost => _state == PlayState.lost;
 
   VoidCallback? onResetGame;
   VoidCallback? onPauseEngine;
@@ -17,6 +19,7 @@ class GameViewModel extends ChangeNotifier {
 
   void startGame() {
     _state = PlayState.playing;
+    lives = 3;
     notifyListeners();
     onResumeEngine?.call();
   }
@@ -54,9 +57,18 @@ class GameViewModel extends ChangeNotifier {
 
   void triggerGameOver() {
     if (_state == PlayState.playing) {
+      if(lives > 0) {
+        
+      }
       _state = PlayState.lost;
       notifyListeners();
       onPauseEngine?.call();
+    }
+  }
+
+  void loseLife() {
+    if (_state == PlayState.playing) {
+      lives > 0 ? lives-- : triggerGameOver();
     }
   }
 }
