@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:brick_breaker/core/constants/config.dart';
 import 'package:brick_breaker/core/export/components.dart';
 import 'package:brick_breaker/core/game/brick_breaker.dart';
 import 'package:brick_breaker/shared/enum/game_state.dart';
@@ -27,7 +30,7 @@ class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<Bri
   @override
   void update(double dt) {
     super.update(dt);
-    position += velocity * dt;
+    position += velocity * math.min(dt, maxFrameTime);
   }
 
   @override
@@ -38,11 +41,11 @@ class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<Bri
     super.onCollisionStart(intersectionPoints, other);
     if (other is PlayArea) {
       if (intersectionPoints.first.y <= 0) {
-        velocity.y = -velocity.y;
+        velocity.y = velocity.y.abs();
       } else if (intersectionPoints.first.x <= 0) {
-        velocity.x = -velocity.x;
+        velocity.x = velocity.x.abs();
       } else if (intersectionPoints.first.x >= game.width) {
-        velocity.x = -velocity.x;
+        velocity.x = -velocity.x.abs();
       } else if (intersectionPoints.first.y >= game.height) {
         add(
           RemoveEffect(
@@ -54,20 +57,27 @@ class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<Bri
         );
       }
     } else if (other is Bat) {
-      velocity.y = -velocity.y;
+      velocity.y = -velocity.y.abs();
       velocity.x = velocity.x + (position.x - other.position.x) / other.size.x * game.width * 0.3;
+      _limitSpeed();
     } else if (other is Brick) {
-      // Modify from here...
       if (position.y < other.position.y - other.size.y / 2) {
-        velocity.y = -velocity.y;
+        velocity.y = -velocity.y.abs();
       } else if (position.y > other.position.y + other.size.y / 2) {
-        velocity.y = -velocity.y;
+        velocity.y = velocity.y.abs();
       } else if (position.x < other.position.x) {
-        velocity.x = -velocity.x;
-      } else if (position.x > other.position.x) {
-        velocity.x = -velocity.x;
+        velocity.x = -velocity.x.abs();
+      } else {
+        velocity.x = velocity.x.abs();
       }
       velocity.setFrom(velocity * difficultyModifier);
+      _limitSpeed();
+    }
+  }
+
+  void _limitSpeed() {
+    if (velocity.length > maxBallSpeed) {
+      velocity.scaleTo(maxBallSpeed);
     }
   }
 }
