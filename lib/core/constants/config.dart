@@ -7,7 +7,7 @@ const double ballRadius = gameWidth * 0.02;
 
 const double batWidth = gameWidth * 0.2;
 const double batHeight = ballRadius * 2;
-const double batStep = gameWidth * 0.5;
+const double batStep = gameWidth * 0.1;
 
 final brickWidth = (gameWidth - (brickGutter * (brickColors.length + 1))) / brickColors.length;
 const double brickHeight = gameHeight * 0.03;
