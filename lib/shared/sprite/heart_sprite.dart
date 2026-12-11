@@ -31,7 +31,7 @@ class HeartSprite extends StatelessWidget {
           maxHeight: heigth * totalRows,
           alignment: Alignment.topLeft,
           child: Transform.translate(
-            offset: Offset(0, -type.rowIndex * heigth),
+            offset: Offset(-width, -type.rowIndex * heigth),
             child: Image.asset(
               assetPath,
               width: width * totalCols,
