@@ -13,6 +13,8 @@ final brickWidth = (gameWidth - (brickGutter * (brickColors.length + 1))) / bric
 const double brickHeight = gameHeight * 0.03;
 const double brickGutter = gameWidth * 0.015;
 const double difficultyModifier = 1.03;
+const double maxBallSpeed = gameHeight * 0.5;
+const double maxFrameTime = 1 / 30;
 const brickColors = [
   Color(0xfff94144),
   Color(0xfff3722c),
