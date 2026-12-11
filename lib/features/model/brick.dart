@@ -24,7 +24,6 @@ class Brick extends RectangleComponent with CollisionCallbacks, HasGameReference
     removeFromParent();
     game.score.value++;
 
-    // Removal is deferred, so only bricks not already being removed count.
     final remaining = game.world.children.query<Brick>().where((b) => !b.isRemoving);
     if (remaining.isEmpty && game.playState == PlayState.playing) {
       game.playState = PlayState.won;
