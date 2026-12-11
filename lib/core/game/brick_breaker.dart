@@ -114,11 +114,16 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   ) {
     super.onKeyEvent(event, keysPressed);
 
+    // Ignore key release; key repeat keeps the bat moving while held.
+    if (event is KeyUpEvent) return KeyEventResult.ignored;
+
+    final bat = world.children.query<Bat>().firstOrNull;
+
     switch (event.logicalKey) {
       case LogicalKeyboardKey.arrowLeft:
-        world.children.query<Bat>().first.moveBy(-batStep);
+        bat?.moveBy(-batStep);
       case LogicalKeyboardKey.arrowRight:
-        world.children.query<Bat>().first.moveBy(batStep);
+        bat?.moveBy(batStep);
       case LogicalKeyboardKey.space:
       case LogicalKeyboardKey.enter:
         startGame();
