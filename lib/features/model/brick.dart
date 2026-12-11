@@ -20,10 +20,13 @@ class Brick extends RectangleComponent with CollisionCallbacks, HasGameReference
   @override
   void onCollisionStart(Set<Vector2> intersectionPoints, PositionComponent other) {
     super.onCollisionStart(intersectionPoints, other);
+    if (isRemoving) return;
     removeFromParent();
     game.score.value++;
 
-    if (game.world.children.query<Brick>().length == 1) {
+    // Removal is deferred, so only bricks not already being removed count.
+    final remaining = game.world.children.query<Brick>().where((b) => !b.isRemoving);
+    if (remaining.isEmpty && game.playState == PlayState.playing) {
       game.playState = PlayState.won;
       game.world.removeAll(game.world.children.query<Ball>());
       game.world.removeAll(game.world.children.query<Bat>());
