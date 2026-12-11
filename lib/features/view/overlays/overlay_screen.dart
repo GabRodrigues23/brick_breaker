@@ -1,14 +1,11 @@
-import 'package:brick_breaker/features/viewmodel/game_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class OverlayScreen extends StatelessWidget {
-  final GameViewModel viewModel;
   const OverlayScreen({
     super.key,
     required this.title,
     required this.subtitle,
-    required this.viewModel,
   });
 
   final String title;
