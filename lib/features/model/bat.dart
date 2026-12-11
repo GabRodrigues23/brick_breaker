@@ -34,7 +34,6 @@ class Bat extends PositionComponent with DragCallbacks, HasGameReference<BrickBr
     position.x = _clampX(position.x + event.localDelta.x);
   }
 
-  /// Keeps the bat fully inside the play area (the anchor is the center).
   double _clampX(double x) => x.clamp(size.x / 2, game.width - size.x / 2);
 
   void moveBy(double dx) {
