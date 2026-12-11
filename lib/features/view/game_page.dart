@@ -4,14 +4,12 @@ import 'package:brick_breaker/features/view/overlays/overlay_screen.dart';
 import 'package:brick_breaker/features/view/overlays/pause_overlay.dart';
 import 'package:brick_breaker/features/view/widgets/life_counter.dart';
 import 'package:brick_breaker/features/view/widgets/score_card.dart';
-import 'package:brick_breaker/features/viewmodel/game_view_model.dart';
 import 'package:brick_breaker/shared/enum/game_state.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 
 class GamePage extends StatefulWidget {
-  final GameViewModel viewModel;
-  const GamePage({super.key, required this.viewModel});
+  const GamePage({super.key});
 
   @override
   State<GamePage> createState() => _GamePageState();
@@ -24,13 +22,6 @@ class _GamePageState extends State<GamePage> {
   void initState() {
     super.initState();
     game = BrickBreaker();
-    widget.viewModel.addListener(_onViewModelStateChanged);
-  }
-
-  @override
-  void dispose() {
-    widget.viewModel.removeListener(_onViewModelStateChanged);
-    super.dispose();
   }
 
   @override
@@ -68,21 +59,18 @@ class _GamePageState extends State<GamePage> {
                             PlayState.start.name: (context, game) => OverlayScreen(
                               title: 'TAP TO PLAY',
                               subtitle: 'Use arrow keys or swipe',
-                              viewModel: widget.viewModel,
                             ),
                             PlayState.lost.name: (context, game) => OverlayScreen(
                               title: 'G A M E   O V E R',
                               subtitle: 'Tap to Play Again',
-                              viewModel: widget.viewModel,
                             ),
                             PlayState.won.name: (context, game) => OverlayScreen(
                               title: 'Y O U   W O N ! ! !',
                               subtitle: 'Tap to Play Again',
-                              viewModel: widget.viewModel,
                             ),
                             PlayState.paused.name: (context, game) => PauseOverlayScreen(
                               title: 'P A U S E',
-                              viewModel: widget.viewModel,
+                              game: game,
                             ),
                           },
                         ),
@@ -96,29 +84,5 @@ class _GamePageState extends State<GamePage> {
         ),
       ),
     );
-  }
-
-  void _onViewModelStateChanged() {
-    if (!mounted) return;
-
-    game.overlays.removeAll(['start', 'hud', 'pause', 'win', 'lost']);
-
-    switch (widget.viewModel.state) {
-      case PlayState.start:
-        game.overlays.add('start');
-        break;
-      case PlayState.playing:
-        game.overlays.add('hud');
-        break;
-      case PlayState.paused:
-        game.overlays.add('pause');
-        break;
-      case PlayState.won:
-        game.overlays.add('win');
-        break;
-      case PlayState.lost:
-        game.overlays.add('lost');
-        break;
-    }
   }
 }
