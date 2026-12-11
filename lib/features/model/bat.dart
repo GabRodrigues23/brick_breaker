@@ -31,13 +31,15 @@ class Bat extends PositionComponent with DragCallbacks, HasGameReference<BrickBr
   @override
   void onDragUpdate(DragUpdateEvent event) {
     super.onDragUpdate(event);
-    position.x = (position.x + event.localDelta.x).clamp(0, game.width);
+    position.x = _clampX(position.x + event.localDelta.x);
   }
+
+  double _clampX(double x) => x.clamp(size.x / 2, game.width - size.x / 2);
 
   void moveBy(double dx) {
     add(
       MoveToEffect(
-        Vector2((position.x + dx).clamp(0, game.width), position.y),
+        Vector2(_clampX(position.x + dx), position.y),
         EffectController(duration: 0.1),
       ),
     );
