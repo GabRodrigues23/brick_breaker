@@ -44,7 +44,7 @@ class _GamePageState extends State<GamePage> {
                   ScoreCard(score: game.score),
                   LifeCounter(
                     life: game.lives,
-                    maxLife: 3,
+                    maxLife: maxLives,
                     heartSize: 32,
                   ),
                   Expanded(

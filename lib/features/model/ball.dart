@@ -3,10 +3,8 @@ import 'dart:math' as math;
 import 'package:brick_breaker/core/constants/config.dart';
 import 'package:brick_breaker/core/export/components.dart';
 import 'package:brick_breaker/core/game/brick_breaker.dart';
-import 'package:brick_breaker/shared/enum/game_state.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
-import 'package:flame/effects.dart';
 import 'package:flutter/material.dart';
 
 class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<BrickBreaker> {
@@ -47,14 +45,9 @@ class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<Bri
       } else if (intersectionPoints.first.x >= game.width) {
         velocity.x = -velocity.x.abs();
       } else if (intersectionPoints.first.y >= game.height) {
-        add(
-          RemoveEffect(
-            delay: 0.35,
-            onComplete: () {
-              game.playState = PlayState.lost;
-            },
-          ),
-        );
+        if (isRemoving) return;
+        removeFromParent();
+        game.loseLife();
       }
     } else if (other is Bat) {
       velocity.y = -velocity.y.abs();
