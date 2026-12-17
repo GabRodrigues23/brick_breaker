@@ -1,14 +1,14 @@
-import 'package:brick_breaker/features/viewmodel/game_view_model.dart';
+import 'package:brick_breaker/core/game/brick_breaker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class PauseOverlayScreen extends StatelessWidget {
-  final GameViewModel viewModel;
+  final BrickBreaker game;
 
   const PauseOverlayScreen({
     super.key,
     required this.title,
-    required this.viewModel,
+    required this.game,
   });
 
   final String title;
@@ -43,7 +43,7 @@ class PauseOverlayScreen extends StatelessWidget {
             width: double.infinity,
             height: 50,
             child: ElevatedButton.icon(
-              onPressed: viewModel.resumeGame,
+              onPressed: game.resumeGame,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black87,
@@ -60,7 +60,7 @@ class PauseOverlayScreen extends StatelessWidget {
             width: double.infinity,
             height: 50,
             child: OutlinedButton.icon(
-              onPressed: viewModel.restartGame,
+              onPressed: game.restartGame,
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.white,
                 side: const BorderSide(color: Colors.white30),

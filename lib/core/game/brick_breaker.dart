@@ -40,8 +40,11 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
         overlays.remove(PlayState.start.name);
         overlays.remove(PlayState.lost.name);
         overlays.remove(PlayState.won.name);
+        overlays.remove(PlayState.paused.name);
+        resumeEngine();
       case PlayState.paused:
         overlays.add(PlayState.paused.name);
+        pauseEngine();
     }
   }
 
@@ -96,6 +99,20 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
             color: brickColors[i],
           ),
     ]);
+  }
+
+  void pauseGame() {
+    if (playState == PlayState.playing) playState = PlayState.paused;
+  }
+
+  void resumeGame() {
+    if (playState == PlayState.paused) playState = PlayState.playing;
+  }
+
+  void restartGame() {
+    resumeEngine();
+    playState = PlayState.start;
+    startGame();
   }
 
   @override
