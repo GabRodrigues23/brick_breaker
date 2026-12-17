@@ -22,7 +22,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
       );
 
   final ValueNotifier<int> score = ValueNotifier(0);
-  final ValueNotifier<int> lives = ValueNotifier(3);
+  final ValueNotifier<int> lives = ValueNotifier(maxLives);
   final rand = math.Random();
   double get width => size.x;
   double get height => size.y;
@@ -66,19 +66,9 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
 
     playState = PlayState.playing;
     score.value = 0;
-    lives.value = 3;
+    lives.value = maxLives;
 
-    world.add(
-      Ball(
-        difficultyModifier: difficultyModifier,
-        radius: ballRadius,
-        position: size / 2,
-        velocity: Vector2(
-          (rand.nextDouble() - 0.5) * width,
-          height * 0.2,
-        ).normalized()..scale(height / 4),
-      ),
-    );
+    world.add(_createBall());
 
     world.add(
       Bat(
@@ -99,6 +89,30 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
             color: brickColors[i],
           ),
     ]);
+  }
+
+  Ball _createBall() {
+    return Ball(
+      difficultyModifier: difficultyModifier,
+      radius: ballRadius,
+      position: size / 2,
+      velocity: Vector2(
+        (rand.nextDouble() - 0.5) * width,
+        height * 0.2,
+      ).normalized()..scale(height / 4),
+    );
+  }
+
+  /// Called when a ball falls out of the play area.
+  void loseLife() {
+    if (playState != PlayState.playing) return;
+
+    lives.value--;
+    if (lives.value > 0) {
+      world.add(_createBall());
+    } else {
+      playState = PlayState.lost;
+    }
   }
 
   void pauseGame() {
@@ -151,7 +165,6 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   Color backgroundColor() => const Color(0xfff2e8cf);
 }
 
-// TODO: life counter
 // TODO: adjust velocity from Bat Movement with Keys
 // TODO: powerups funcionality (large bat, multiple balls)
 // TODO: pause menu

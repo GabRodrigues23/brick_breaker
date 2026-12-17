@@ -1,3 +1,4 @@
+import 'package:brick_breaker/core/constants/config.dart';
 import 'package:brick_breaker/shared/enum/heart_type.dart';
 import 'package:brick_breaker/shared/sprite/heart_sprite.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ class LifeCounter extends StatelessWidget {
   const LifeCounter({
     super.key,
     required this.life,
-    this.maxLife = 3,
+    this.maxLife = maxLives,
     this.heartSize = 28.0,
     this.assetPath = 'assets/images/sprites/heart.png',
   });
