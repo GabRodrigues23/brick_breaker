@@ -24,6 +24,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   final ValueNotifier<int> score = ValueNotifier(0);
   final ValueNotifier<int> lives = ValueNotifier(3);
   final rand = math.Random();
+  double batDirection = 0;
   double get width => size.x;
   double get height => size.y;
 
@@ -131,15 +132,13 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   ) {
     super.onKeyEvent(event, keysPressed);
 
+    batDirection =
+        (keysPressed.contains(LogicalKeyboardKey.arrowRight) ? 1 : 0) -
+        (keysPressed.contains(LogicalKeyboardKey.arrowLeft) ? 1 : 0);
+
     if (event is KeyUpEvent) return KeyEventResult.ignored;
 
-    final bat = world.children.query<Bat>().firstOrNull;
-
     switch (event.logicalKey) {
-      case LogicalKeyboardKey.arrowLeft:
-        bat?.moveBy(-batStep);
-      case LogicalKeyboardKey.arrowRight:
-        bat?.moveBy(batStep);
       case LogicalKeyboardKey.space:
       case LogicalKeyboardKey.enter:
         startGame();
