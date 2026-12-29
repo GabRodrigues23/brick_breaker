@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:brick_breaker/core/audio/game_audio.dart';
+import 'package:brick_breaker/shared/enum/game_sound.dart';
 import 'package:brick_breaker/shared/enum/game_state.dart';
 import 'package:brick_breaker/shared/enum/power_up_type.dart';
 import 'package:flame/components.dart';
@@ -14,14 +16,16 @@ import '../constants/config.dart';
 import '../export/components.dart';
 
 class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents, TapCallbacks, DragCallbacks {
-  BrickBreaker()
-    : super(
+  BrickBreaker({GameAudio? audio})
+    : audio = audio ?? GameAudio(),
+      super(
         camera: CameraComponent.withFixedResolution(
           width: gameWidth,
           height: gameHeight,
         ),
       );
 
+  final GameAudio audio;
   final ValueNotifier<int> score = ValueNotifier(0);
   final ValueNotifier<int> lives = ValueNotifier(maxLives);
   final rand = math.Random();
@@ -34,18 +38,26 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
     _playState = playState;
     switch (playState) {
       case PlayState.start:
+        overlays.add(playState.name);
       case PlayState.lost:
+        overlays.add(playState.name);
+        audio.stopMusic();
+        audio.play(GameSound.gameOver);
       case PlayState.won:
         overlays.add(playState.name);
+        audio.stopMusic();
+        audio.play(GameSound.win);
       case PlayState.playing:
         overlays.remove(PlayState.start.name);
         overlays.remove(PlayState.lost.name);
         overlays.remove(PlayState.won.name);
         overlays.remove(PlayState.paused.name);
         resumeEngine();
+        audio.playMusic();
       case PlayState.paused:
         overlays.add(PlayState.paused.name);
         pauseEngine();
+        audio.pauseMusic();
     }
   }
 
@@ -53,6 +65,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   FutureOr<void> onLoad() async {
     super.onLoad();
 
+    await audio.load();
     camera.viewfinder.anchor = Anchor.topLeft;
     world.add(PlayArea());
     playState = PlayState.start;
@@ -117,6 +130,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
     world.removeAll(world.children.query<PowerUp>());
     lives.value--;
     if (lives.value > 0) {
+      audio.play(GameSound.lostLife);
       world.add(_createBall());
     } else {
       playState = PlayState.lost;
@@ -131,6 +145,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   }
 
   void applyPowerUp(PowerUpType type) {
+    audio.play(GameSound.powerUp);
     switch (type) {
       case PowerUpType.largeBat:
         world.children.query<Bat>().firstOrNull?.enlarge();
@@ -195,11 +210,19 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
         bat?.moveBy(-batStep);
       case LogicalKeyboardKey.arrowRight:
         bat?.moveBy(batStep);
+      case LogicalKeyboardKey.keyM:
+        audio.toggleMute();
       case LogicalKeyboardKey.space:
       case LogicalKeyboardKey.enter:
         startGame();
     }
     return KeyEventResult.handled;
+  }
+
+  @override
+  void onRemove() {
+    audio.dispose();
+    super.onRemove();
   }
 
   @override

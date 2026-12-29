@@ -12,6 +12,7 @@ dependencies:
   flame: ^1.28.1
   flutter_animate: ^4.5.2
   google_fonts: ^6.2.1
+  flame_audio: ^2.12.2
 
 dev_dependencies:
   flutter_test:
@@ -23,3 +24,4 @@ flutter:
 
   assets:
     - assets/images/sprites/
+    - assets/audio/
