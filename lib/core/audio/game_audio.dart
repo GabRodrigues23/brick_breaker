@@ -27,7 +27,7 @@ class GameAudio {
   void playMusic() {
     if (muted) return;
     if (_musicStarted) {
-      _guard(FlameAudio.bgm.resume);
+      _guard(() => FlameAudio.bgm.resume());
     } else {
       _musicStarted = true;
       _guard(() => FlameAudio.bgm.play(_music, volume: musicVolume));
@@ -35,12 +35,12 @@ class GameAudio {
   }
 
   void pauseMusic() {
-    _guard(FlameAudio.bgm.pause);
+    _guard(() => FlameAudio.bgm.pause());
   }
 
   void stopMusic() {
     _musicStarted = false;
-    _guard(FlameAudio.bgm.stop);
+    _guard(() => FlameAudio.bgm.stop());
   }
 
   void toggleMute() {
@@ -48,12 +48,12 @@ class GameAudio {
     if (muted) {
       pauseMusic();
     } else if (_musicStarted) {
-      _guard(FlameAudio.bgm.resume);
+      _guard(() => FlameAudio.bgm.resume());
     }
   }
 
   void dispose() {
-    _guard(FlameAudio.bgm.dispose);
+    _guard(() => FlameAudio.bgm.dispose());
   }
 
   Future<void> _guard(Future<void> Function() action) async {
