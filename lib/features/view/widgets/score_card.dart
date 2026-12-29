@@ -13,7 +13,7 @@ class ScoreCard extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 18),
           child: Text(
-            'Score: $score'.toUpperCase(),
+            'Pontos: $score'.toUpperCase(),
             style: Theme.of(context).textTheme.titleLarge!,
           ),
         );
