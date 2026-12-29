@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:brick_breaker/shared/enum/game_state.dart';
+import 'package:brick_breaker/shared/enum/power_up_type.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
@@ -63,6 +64,7 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
     world.removeAll(world.children.query<Ball>());
     world.removeAll(world.children.query<Bat>());
     world.removeAll(world.children.query<Brick>());
+    world.removeAll(world.children.query<PowerUp>());
 
     playState = PlayState.playing;
     score.value = 0;
@@ -103,15 +105,54 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
     );
   }
 
-  /// Called when a ball falls out of the play area.
+  /// Called when a ball falls out of the play area. Only costs a life when it was the last one.
+  void onBallLost() {
+    if (world.children.query<Ball>().any((ball) => !ball.isRemoving)) return;
+    loseLife();
+  }
+
   void loseLife() {
     if (playState != PlayState.playing) return;
 
+    world.removeAll(world.children.query<PowerUp>());
     lives.value--;
     if (lives.value > 0) {
       world.add(_createBall());
     } else {
       playState = PlayState.lost;
+    }
+  }
+
+  void maybeDropPowerUp(Vector2 position) {
+    if (rand.nextDouble() >= powerUpDropChance) return;
+
+    final type = PowerUpType.values[rand.nextInt(PowerUpType.values.length)];
+    world.add(PowerUp(type: type, position: position.clone()));
+  }
+
+  void applyPowerUp(PowerUpType type) {
+    switch (type) {
+      case PowerUpType.largeBat:
+        world.children.query<Bat>().firstOrNull?.enlarge();
+      case PowerUpType.multiBall:
+        _splitBall();
+    }
+  }
+
+  /// Adds two balls going out at an angle from a ball that is still in play.
+  void _splitBall() {
+    final source = world.children.query<Ball>().where((ball) => !ball.isRemoving).firstOrNull;
+    if (source == null) return;
+
+    for (final angle in [-multiBallAngle, multiBallAngle]) {
+      world.add(
+        Ball(
+          difficultyModifier: difficultyModifier,
+          radius: ballRadius,
+          position: source.position.clone(),
+          velocity: source.velocity.clone()..rotate(angle),
+        ),
+      );
     }
   }
 

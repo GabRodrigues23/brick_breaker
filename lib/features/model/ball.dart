@@ -47,7 +47,7 @@ class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<Bri
       } else if (intersectionPoints.first.y >= game.height) {
         if (isRemoving) return;
         removeFromParent();
-        game.loseLife();
+        game.onBallLost();
       }
     } else if (other is Bat) {
       velocity.y = -velocity.y.abs();
