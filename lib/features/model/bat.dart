@@ -5,9 +5,8 @@ import 'package:brick_breaker/core/constants/config.dart';
 import 'package:brick_breaker/core/game/brick_breaker.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
-import 'package:flame/events.dart';
 
-class Bat extends PositionComponent with DragCallbacks, HasGameReference<BrickBreaker> {
+class Bat extends PositionComponent with HasGameReference<BrickBreaker> {
   Bat({
     required this.cornerRadius,
     required super.position,
@@ -39,10 +38,8 @@ class Bat extends PositionComponent with DragCallbacks, HasGameReference<BrickBr
     );
   }
 
-  @override
-  void onDragUpdate(DragUpdateEvent event) {
-    super.onDragUpdate(event);
-    position.x = _clampX(position.x + event.localDelta.x);
+  void dragBy(double dx) {
+    position.x = _clampX(position.x + dx);
   }
 
   double _clampX(double x) => x.clamp(size.x / 2, game.width - size.x / 2);
