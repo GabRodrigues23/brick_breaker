@@ -126,6 +126,18 @@ class BrickBreaker extends FlameGame with HasCollisionDetection, KeyboardEvents,
   }
 
   @override
+  void onDragUpdate(DragUpdateEvent event) {
+    super.onDragUpdate(event);
+
+    final bat = world.children.query<Bat>().firstOrNull;
+    if (bat == null || playState != PlayState.playing) return;
+
+    final start = camera.globalToLocal(event.canvasStartPosition);
+    final end = camera.globalToLocal(event.canvasEndPosition);
+    bat.dragBy(end.x - start.x);
+  }
+
+  @override
   KeyEventResult onKeyEvent(
     KeyEvent event,
     Set<LogicalKeyboardKey> keysPressed,
