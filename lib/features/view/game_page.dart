@@ -57,19 +57,19 @@ class _GamePageState extends State<GamePage> {
                           initialActiveOverlays: const ['start'],
                           overlayBuilderMap: {
                             PlayState.start.name: (context, game) => OverlayScreen(
-                              title: 'TAP TO PLAY',
-                              subtitle: 'Use arrow keys or swipe',
+                              title: 'TOQUE PARA JOGAR',
+                              subtitle: 'Use as setas ou deslize',
                             ),
                             PlayState.lost.name: (context, game) => OverlayScreen(
-                              title: 'G A M E   O V E R',
-                              subtitle: 'Tap to Play Again',
+                              title: 'FIM DE JOGO',
+                              subtitle: 'Toque para jogar de novo',
                             ),
                             PlayState.won.name: (context, game) => OverlayScreen(
-                              title: 'Y O U   W O N ! ! !',
-                              subtitle: 'Tap to Play Again',
+                              title: 'VOCÊ VENCEU!',
+                              subtitle: 'Toque para jogar de novo',
                             ),
                             PlayState.paused.name: (context, game) => PauseOverlayScreen(
-                              title: 'P A U S E',
+                              title: 'PAUSADO',
                               game: game,
                             ),
                           },

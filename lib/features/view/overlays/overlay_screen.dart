@@ -1,3 +1,4 @@
+import 'package:brick_breaker/features/view/overlays/overlay_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
@@ -15,21 +16,19 @@ class OverlayScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       alignment: const Alignment(0, -0.15),
+      padding: const EdgeInsets.symmetric(horizontal: OverlayStyle.horizontalPadding),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.headlineLarge,
-          ).animate().slideY(
-            duration: 750.ms,
-            begin: -3,
-            end: 0,
-          ),
-          const SizedBox(height: 16),
-          Text(
-                subtitle,
-                style: Theme.of(context).textTheme.headlineSmall,
+          OverlayTitle(title),
+          const SizedBox(height: 32),
+          FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  subtitle,
+                  style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontSize: OverlayStyle.subtitleFontSize),
+                  textAlign: TextAlign.center,
+                ),
               )
               .animate(onPlay: (controller) => controller.repeat())
               .fadeIn(duration: 1.seconds)
@@ -38,5 +37,23 @@ class OverlayScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class OverlayTitle extends StatelessWidget {
+  const OverlayTitle(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.headlineLarge!.copyWith(fontSize: OverlayStyle.titleFontSize),
+        textAlign: TextAlign.center,
+      ),
+    ).animate().slideY(duration: 750.ms, begin: -3, end: 0);
   }
 }

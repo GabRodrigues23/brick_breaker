@@ -1,6 +1,7 @@
 import 'package:brick_breaker/core/game/brick_breaker.dart';
+import 'package:brick_breaker/features/view/overlays/overlay_screen.dart';
+import 'package:brick_breaker/features/view/overlays/overlay_style.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 class PauseOverlayScreen extends StatelessWidget {
   final BrickBreaker game;
@@ -15,59 +16,44 @@ class PauseOverlayScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(OverlayStyle.buttonRadius));
+    const labelStyle = TextStyle(fontSize: OverlayStyle.buttonFontSize);
+
     return Container(
       alignment: const Alignment(0, -0.15),
+      padding: const EdgeInsets.symmetric(horizontal: OverlayStyle.horizontalPadding),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.headlineLarge,
-          ).animate().slideY(
-            duration: 750.ms,
-            begin: -3,
-            end: 0,
-          ),
-
-          const SizedBox(height: 16),
-
-          Icon(
-            Icons.pause_circle_filled_rounded,
-            size: 64,
-            color: Colors.blueGrey,
-          ),
-
-          const SizedBox(height: 16),
-
+          OverlayTitle(title),
+          const SizedBox(height: 48),
           SizedBox(
-            width: double.infinity,
-            height: 50,
+            width: OverlayStyle.buttonWidth,
+            height: OverlayStyle.buttonHeight,
             child: ElevatedButton.icon(
               onPressed: game.resumeGame,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black87,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                backgroundColor: OverlayStyle.primary,
+                foregroundColor: OverlayStyle.onPrimary,
+                shape: shape,
               ),
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('CONTINUAR', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              icon: const Icon(Icons.play_arrow_rounded, size: OverlayStyle.buttonIconSize),
+              label: const Text('CONTINUAR', style: labelStyle),
             ),
           ),
-
-          const SizedBox(height: 16),
-
+          const SizedBox(height: 32),
           SizedBox(
-            width: double.infinity,
-            height: 50,
+            width: OverlayStyle.buttonWidth,
+            height: OverlayStyle.buttonHeight,
             child: OutlinedButton.icon(
               onPressed: game.restartGame,
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: const BorderSide(color: Colors.white30),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                foregroundColor: OverlayStyle.secondary,
+                side: const BorderSide(color: OverlayStyle.secondary, width: 4),
+                shape: shape,
               ),
-              icon: const Icon(Icons.refresh_rounded),
-              label: const Text('REINICIAR', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              icon: const Icon(Icons.refresh_rounded, size: OverlayStyle.buttonIconSize),
+              label: const Text('REINICIAR', style: labelStyle),
             ),
           ),
         ],
